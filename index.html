@@ -1,0 +1,1746 @@
+ <!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#120d08" />
+  <title>ክርስትና — ሰማኪያ ጥላሁን</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #0b0805;
+      --bg-inner: #1b130b;
+      --card-bg: rgba(24, 17, 11, 0.96);
+      --card-surface: rgba(38, 27, 17, 0.92);
+      --gold: #d4a64a;
+      --gold-bright: #f5d484;
+      --gold-dim: rgba(212, 166, 74, 0.28);
+      --text-main: #fff9ec;
+      --text-soft: #d8c6a5;
+      --scale: 1;
+    }
+
+    body.theme-royal-blue {
+      --bg-outer: #060e1a;
+      --bg-inner: #0f233d;
+      --card-bg: rgba(12, 26, 46, 0.96);
+      --card-surface: rgba(20, 41, 69, 0.92);
+      --gold: #eab308;
+      --gold-bright: #fde047;
+      --gold-dim: rgba(234, 179, 8, 0.3);
+    }
+
+    body.theme-emerald {
+      --bg-outer: #05140e;
+      --bg-inner: #0f291e;
+      --card-bg: rgba(11, 33, 24, 0.96);
+      --card-surface: rgba(19, 51, 38, 0.92);
+      --gold: #d4a64a;
+      --gold-bright: #f5d284;
+      --gold-dim: rgba(212, 166, 74, 0.28);
+    }
+
+    body.theme-ivory-gold {
+      --bg-outer: #241c13;
+      --bg-inner: #3b2d1e;
+      --card-bg: rgba(254, 249, 238, 0.98);
+      --card-surface: rgba(244, 234, 214, 0.95);
+      --gold: #b47b1e;
+      --gold-bright: #875609;
+      --gold-dim: rgba(180, 123, 30, 0.35);
+      --text-main: #211609;
+      --text-soft: #5c472b;
+    }
+
+    body.font-lg { --scale: 1.07; }
+    body.font-xl { --scale: 1.14; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: calc(16px * var(--scale)); }
+
+    body {
+      font-family: 'Noto Sans Ethiopic', sans-serif;
+      background:
+        radial-gradient(circle at 50% -5%, rgba(245, 212, 132, 0.16), transparent 48%),
+        linear-gradient(180deg, var(--bg-outer) 0%, var(--bg-inner) 55%, var(--bg-outer) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.72;
+    }
+
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px clamp(12px, 3vw, 28px);
+      background: rgba(12, 9, 6, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--gold-dim);
+    }
+
+    .top-brand {
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: var(--gold-bright);
+    }
+
+    .top-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    .chip-btn {
+      border: 1px solid var(--gold-dim);
+      background: rgba(212, 166, 74, 0.12);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+    .chip-btn:hover { background: rgba(212, 166, 74, 0.24); }
+    .chip-btn.gold-fill {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #160e05;
+      border: none;
+      font-weight: 800;
+    }
+
+    .card-outer-wrap {
+      width: min(100% - 20px, 530px);
+      margin: 24px auto 64px;
+    }
+
+    .modern-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--gold);
+      border-radius: 26px;
+      padding: clamp(18px, 4.2vw, 28px);
+      box-shadow:
+        0 0 0 1px var(--gold-dim) inset,
+        0 24px 64px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(14px);
+    }
+
+    .poster-box {
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--card-surface);
+      margin-bottom: 16px;
+      min-height: 205px;
+      display: grid;
+      place-items: center;
+    }
+
+    .poster-box img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      display: none;
+    }
+    .poster-box.has-photo img { display: block; }
+    .poster-box.has-photo .poster-fallback { display: none; }
+
+    .poster-fallback {
+      padding: 26px 14px;
+      text-align: center;
+      color: var(--gold-bright);
+    }
+
+    .card-ornament {
+      text-align: center;
+      color: var(--gold-bright);
+      letter-spacing: 6px;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      text-align: center;
+      font-size: clamp(1.75rem, 6vw, 2.3rem);
+      font-weight: 800;
+      color: var(--gold-bright);
+      line-height: 1.25;
+    }
+
+    .card-child {
+      text-align: center;
+      font-size: clamp(1.15rem, 4.4vw, 1.45rem);
+      font-weight: 800;
+      margin: 4px 0 12px;
+    }
+
+    .card-verse {
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: var(--card-surface);
+      border: 1px solid var(--gold-dim);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-letter {
+      text-align: center;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .card-parents {
+      text-align: center;
+      font-weight: 800;
+      color: var(--gold-bright);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+      text-align: left;
+    }
+
+    .card-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1.5px solid var(--gold-dim);
+      background: var(--card-surface);
+      color: var(--text-main);
+      outline: none;
+    }
+    .card-input:focus { border-color: var(--gold-bright); }
+
+    textarea.card-input { min-height: 82px; resize: vertical; }
+
+    .choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--gold-dim);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+    .choice-btn:hover { border-color: var(--gold-bright); }
+    .choice-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #160e05;
+      border-color: var(--gold-bright);
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(212, 166, 74, 0.25);
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #160e05;
+      font-weight: 800;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 22px rgba(212, 166, 74, 0.25);
+    }
+
+    .status-banner {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--gold-dim);
+      text-align: center;
+    }
+
+    .section-box {
+      background: var(--card-surface);
+      border: 1px solid var(--gold-dim);
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .section-head {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .timer-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .timer-cell {
+      background: var(--card-bg);
+      border: 1px solid var(--gold-dim);
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+    }
+    .timer-cell b { display: block; font-size: 1.22rem; color: var(--gold-bright); }
+    .timer-cell span { font-size: 0.72rem; color: var(--text-soft); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+
+    .gallery-swipe-stage {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold-dim);
+      background: var(--card-bg);
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .gallery-slide-img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption-bar {
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: var(--card-bg);
+      border-top: 1px solid var(--gold-dim);
+      text-align: center;
+    }
+
+    .gallery-controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .gallery-dots {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .gallery-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: var(--gold-dim);
+      padding: 0;
+    }
+
+    .gallery-dot.active {
+      width: 18px;
+      border-radius: 999px;
+      background: var(--gold-bright);
+    }
+
+    .mini-btn {
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--gold-dim);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .mini-btn:hover:not(:disabled) { border-color: var(--gold-bright); }
+    .mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .wish-card {
+      background: var(--card-bg);
+      border: 1px solid var(--gold-dim);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+    .wish-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+    .wish-msg { font-size: 0.84rem; margin-top: 4px; }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 120;
+    }
+    .modal-bg.open { display: flex; }
+
+    .modal-box {
+      width: min(100%, 620px);
+      max-height: 90vh;
+      overflow: auto;
+      background: var(--card-bg);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 18px;
+      color: var(--text-main);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--gold-dim);
+    }
+
+    .close-circle {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid var(--gold-dim);
+      background: var(--card-surface);
+      color: var(--gold-bright);
+      font-weight: 800;
+    }
+
+    .toast-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translate(-50%, 80px);
+      opacity: 0;
+      z-index: 180;
+      background: var(--gold-bright);
+      color: #160e05;
+      font-weight: 800;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      transition: 0.25s;
+      max-width: calc(100% - 24px);
+      text-align: center;
+    }
+    .toast-bar.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 460px) {
+      .timer-row { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-brand" id="top-title">✦ ክርስትና | የሰማኪያ ጥላሁን</div>
+    <div class="top-actions">
+      <button type="button" class="chip-btn" onclick="cycleTheme()">🎨 ቀለም</button>
+      <button type="button" class="chip-btn" onclick="cycleFont()">🔤 ፊደል</button>
+      <button type="button" class="chip-btn gold-fill" onclick="openAdminModal()">🔐 አዘጋጅ</button>
+    </div>
+  </header>
+
+  <div class="card-outer-wrap">
+    <!-- Guest Gate Screen -->
+    <section id="gate-screen" class="modern-card">
+      <div id="gate-photo-frame" class="poster-box">
+        <img id="gate-shared-photo" alt="የክርስትና ፎቶ" />
+        <div class="poster-fallback">
+          <div style="font-size:2rem">✝️</div>
+          <div style="font-weight:800;margin-top:4px">ክርስትና — የሰማኪያ ጥላሁን</div>
+          <small style="color:var(--text-soft)">አዘጋጁ ያስቀመጠው ፎቶ እዚህ ይታያል</small>
+        </div>
+      </div>
+
+      <div class="card-ornament">✦ ✝ ✦</div>
+      <h1 id="gate-title" class="card-title">ክርስትና</h1>
+      <div class="card-child">የሰማኪያ ጥላሁን</div>
+
+      <p class="card-letter" style="font-size:0.86rem;color:var(--text-soft)">
+        የመጥሪያ ካርዱን ለመክፈት ስምዎን ያስገቡ (ቆይታ ለ5 ደቂቃ ነው)።
+      </p>
+
+      <label for="gate-guest-input" class="field-label">ሙሉ ስም</label>
+      <input id="gate-guest-input" class="card-input" type="text" placeholder="ለምሳሌ፦ tilahun" autocomplete="name">
+
+      <button id="gate-open-btn" type="button" class="primary-btn" onclick="verifyAndOpenCard()">
+        💌 መጥሪያ ካርዱን ክፈት
+      </button>
+
+      <div id="gate-status" class="status-banner hidden"></div>
+    </section>
+
+    <!-- Inside Invitation Card -->
+    <main id="inside-card-screen" class="modern-card hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px;font-size:0.78rem">
+        <span id="guest-welcome-tag" style="font-weight:800;color:var(--gold-bright)">ክቡር እንግዳችን</span>
+        <span>⏳ ጊዜ፦ <strong id="timer-readout">05:00</strong></span>
+        <div style="display:flex;gap:4px;flex-wrap:wrap">
+          <button type="button" id="add-one-min-btn" class="mini-btn" onclick="requestAddOneMinute()">➕1 ደቂቃ</button>
+          <button type="button" class="mini-btn" onclick="logoutGuest('ሎጋውት ወጥተዋል')">🚪 ውጣ</button>
+        </div>
+      </div>
+
+      <div id="minute-request-status" class="status-banner hidden"></div>
+
+      <div id="inside-photo-frame" class="poster-box">
+        <img id="inside-shared-photo" alt="የክርስትና ፎቶ" />
+        <div class="poster-fallback">
+          <div style="font-size:2rem">✝️</div>
+          <div style="font-weight:800">ሰማኪያ ጥላሁን</div>
+        </div>
+      </div>
+
+      <div class="card-ornament">✦ ✝ ✦</div>
+      <h1 id="inside-program-heading" class="card-title">የክርስትና ፕሮግራም</h1>
+
+      <div id="live-announcement-banner" class="status-banner hidden" style="color:var(--gold-bright);background:var(--card-surface);margin:10px 0"></div>
+
+      <div class="card-verse" style="margin-top:10px">
+        “ሰው ከውሃ እና ከመንፈስ ቅዱስ ካልተወለደ በቀር የእግዚአብሔርን መንግሥት አይወርስም” ዮሐ 3:5
+      </div>
+
+      <p class="card-letter">
+        የማክበር ሰላምታችንን እያቀረብን የልጃችን የሕፃን <strong>ሰማኪያ ጥላሁን</strong> የጥምቀት ክርስትና የሚፈፀመው <strong>ታህሳስ 21 ቀን 2019 ዓ.ም</strong> ስለሆነ በዚህ ዕለት ከቀኑ 7 ሰዓት ከባለቤትዎ ጋር በመኖሪያ ቤታችን እንዲገኙ በታላቅ ደስታ እንጋብዛለን።
+      </p>
+
+      <div class="card-parents">ጥላሁን በላይ እና መኪያ ሙዘይን</div>
+
+      <!-- Countdown -->
+      <div class="section-box">
+        <div class="section-head">
+          <span>⏳ እስከ በዓሉ ቀን የቀረ ጊዜ</span>
+          <span id="event-status-badge" style="font-size:0.74rem;color:var(--text-soft)">በመጠባበቅ ላይ</span>
+        </div>
+        <div class="timer-row">
+          <div class="timer-cell"><b id="d-days">00</b><span>ቀናት</span></div>
+          <div class="timer-cell"><b id="d-hours">00</b><span>ሰዓታት</span></div>
+          <div class="timer-cell"><b id="d-mins">00</b><span>ደቂቃ</span></div>
+          <div class="timer-cell"><b id="d-secs">00</b><span>ሰከንድ</span></div>
+        </div>
+      </div>
+
+      <!-- Swipeable Gallery -->
+      <div class="section-box">
+        <div class="section-head">
+          <span>🖼️ የጋለሪ ፎቶዎች (ያሸራትቱ)</span>
+          <span id="gallery-counter-badge" style="font-size:0.74rem;color:var(--gold-bright)">0 / 0</span>
+        </div>
+
+        <div id="gallery-swipe-stage" class="gallery-swipe-stage">
+          <div id="gallery-empty-state" class="poster-fallback">
+            <div style="font-size:1.8rem">🖼️</div>
+            <div style="font-weight:800;margin-top:4px">የጋለሪ ፎቶዎች እዚህ ይታያሉ</div>
+            <small style="color:var(--text-soft)">አዘጋጁ በጋለሪ የጨመራቸውን ፎቶዎች ያሸራትቱ</small>
+          </div>
+          <div id="gallery-active-view" class="hidden">
+            <img id="gallery-active-img" class="gallery-slide-img" alt="የጋለሪ ፎቶ" />
+            <div id="gallery-active-caption" class="gallery-caption-bar"></div>
+          </div>
+        </div>
+
+        <div id="gallery-controls-row" class="gallery-controls-row hidden">
+          <button type="button" class="mini-btn" onclick="shiftGalleryPhoto(-1)">◀ ቀዳሚ</button>
+          <div id="gallery-dots" class="gallery-dots"></div>
+          <button type="button" class="mini-btn" onclick="shiftGalleryPhoto(1)">ቀጣይ ▶</button>
+        </div>
+      </div>
+
+      <!-- Venue & Schedule -->
+      <div class="section-box">
+        <div class="section-head">🗓 የመርሐ-ግብር እና አድራሻ</div>
+        <p style="font-size:0.84rem">
+          <strong>ቀን፦</strong> ታህሳስ 21 / 4 / 2019 ዓ.ም • <strong>ሰዓት፦</strong> ከቀኑ 7:00<br>
+          <strong>አድራሻ፦</strong> <span id="venue-addr">ያሬድ ሞል 100 ሜትር ገባ፣ ቦሌ</span>
+        </p>
+        <div class="grid-2">
+          <a class="mini-btn" href="https://www.google.com/maps/search/?api=1&query=Yared+Mall+Bole+Addis+Ababa" target="_blank" rel="noopener noreferrer">📍 ካርታ ክፈት</a>
+          <button type="button" class="mini-btn" onclick="copyVenue()">📋 አድራሻ ቅዳ</button>
+        </div>
+      </div>
+
+      <!-- RSVP Form with Button Choices -->
+      <div class="section-box">
+        <div class="section-head">🎀 RSVP እና መልካም ምኞት ላክ</div>
+        <form id="card-rsvp-form">
+          <label for="rsvp-name" class="field-label">ሙሉ ስም</label>
+          <input id="rsvp-name" class="card-input" type="text" required maxlength="80" placeholder="ስምዎ">
+
+          <div style="margin-top:10px">
+            <span class="field-label">መገኘት</span>
+            <div class="choice-group" role="group" aria-label="መገኘት">
+              <button type="button" class="choice-btn active" data-att="🎉 በደስታ እገኛለሁ" onclick="selectAttendanceChoice(this)">
+                🎉 በደስታ እገኛለሁ
+              </button>
+              <button type="button" class="choice-btn" data-att="😔 አልገኝም" onclick="selectAttendanceChoice(this)">
+                😔 አልገኝም
+              </button>
+            </div>
+            <input type="hidden" id="rsvp-att" value="🎉 በደስታ እገኛለሁ">
+          </div>
+
+          <div style="margin-top:12px">
+            <span class="field-label">የሰው ብዛት</span>
+            <div class="choice-group" role="group" aria-label="የሰው ብዛት">
+              <button type="button" class="choice-btn active" data-count="ብቻዬን" onclick="selectGuestCountChoice(this)">
+                ብቻዬን
+              </button>
+              <button type="button" class="choice-btn" data-count="ከባለቤቴ ጋር" onclick="selectGuestCountChoice(this)">
+                ከባለቤቴ ጋር
+              </button>
+              <button type="button" class="choice-btn" data-count="እናት ከአባቴ ጋር" onclick="selectGuestCountChoice(this)">
+                እናት ከአባቴ ጋር
+              </button>
+            </div>
+            <input type="hidden" id="rsvp-guests-count" value="ብቻዬን">
+          </div>
+
+          <label for="rsvp-msg" class="field-label" style="margin-top:12px">መልካም ምኞት</label>
+          <textarea id="rsvp-msg" class="card-input" required maxlength="1200" placeholder="መልካም ምኞትዎን ይጻፉ..."></textarea>
+
+          <label for="rsvp-private" class="field-label" style="margin-top:8px">🔒 ለአዘጋጁ ብቻ የግል መልዕክት</label>
+          <input id="rsvp-private" class="card-input" type="text" maxlength="600" placeholder="አማራጭ...">
+
+          <button id="rsvp-submit-btn" type="submit" class="primary-btn">💌 መልዕክቱን ላክ</button>
+        </form>
+        <div id="rsvp-status" class="status-banner hidden"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Admin Modal -->
+  <div id="admin-modal" class="modal-bg" onclick="if(event.target===this)closeAdminModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>🔐 የአዘጋጁ መቆጣጠሪያ</h3>
+        <button type="button" class="close-circle" onclick="closeAdminModal()">✕</button>
+      </div>
+
+      <div id="admin-auth-box">
+        <form id="modal-admin-form">
+          <label for="modal-admin-code" class="field-label">የአዘጋጅ ID</label>
+          <input id="modal-admin-code" class="card-input" type="text" placeholder="የአዘጋጅ ID" required>
+          <label for="modal-admin-pass" class="field-label" style="margin-top:8px">የይለፍ ቃል</label>
+          <input id="modal-admin-pass" class="card-input" type="password" placeholder="የይለፍ ቃል" required>
+          <button type="submit" class="primary-btn">ሎጊን አድርግ</button>
+        </form>
+      </div>
+
+      <div id="admin-panel-box" class="hidden">
+        <div class="section-box">
+          <div class="section-head">
+            <span>⏱️ የተጋባዥ የ+1 ደቂቃ ፈቃድ ጥያቄዎች (<span id="adm-min-req-count">0</span>)</span>
+            <button type="button" class="mini-btn" onclick="clearMinuteRequests()">🗑️ አጽዳ</button>
+          </div>
+          <div id="adm-min-req-list"></div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-head">
+            <span>📸 ዋና ፎቶ፣ ርዕስ እና ማስታወሻ</span>
+            <button type="button" class="mini-btn" onclick="clearMainPhoto()">🗑️ ፎቶ ሙሉ በሙሉ አጥፋ</button>
+          </div>
+
+          <label for="adm-title" class="field-label">የፕሮግራሙ ርዕስ</label>
+          <input id="adm-title" class="card-input" type="text" placeholder="ክርስትና">
+
+          <label for="adm-announcement" class="field-label" style="margin-top:8px">የአዘጋጅ ማስታወሻ ለእንግዶች</label>
+          <input id="adm-announcement" class="card-input" type="text" placeholder="ለምሳሌ፦ እንኳን ደህና መጡ!">
+
+          <label for="adm-photo-file" class="field-label" style="margin-top:8px">አዲስ ዋና ፎቶ ከስልክ/ኮምፒውተር ምረጥ</label>
+          <input id="adm-photo-file" class="card-input" type="file" accept="image/*" onchange="onAdminMainPhotoFile(event)">
+
+          <label for="adm-photo-url" class="field-label" style="margin-top:8px">ወይም አዲስ የፎቶ ሊንክ (URL)</label>
+          <input id="adm-photo-url" class="card-input" type="url" placeholder="https://...">
+
+          <button type="button" class="primary-btn" onclick="saveAdminCardContent()">💾 ለሁሉም እንዲታይ አስቀምጥ</button>
+        </div>
+
+        <div class="section-box">
+          <div class="section-head">🖼️ የጋለሪ ብዙ ፎቶዎች መጨመሪያ</div>
+
+          <label for="adm-gallery-caption" class="field-label">የፎቶ መግለጫ (አማራጭ)</label>
+          <input id="adm-gallery-caption" class="card-input" type="text" placeholder="ለምሳሌ፦ የክርስትና ቀን ትውስታ">
+
+          <label for="adm-gallery-file" class="field-label" style="margin-top:8px">ብዙ ፎቶዎች ከስልክ/ኮምፒውተር በአንድ ጊዜ ምረጥ</label>
+          <input id="adm-gallery-file" class="card-input" type="file" accept="image/*" multiple onchange="onAdminGalleryPhotoFile(event)">
+
+          <label for="adm-gallery-url" class="field-label" style="margin-top:8px">ወይም የጋለሪ ፎቶ ሊንክ (URL)</label>
+          <input id="adm-gallery-url" class="card-input" type="url" placeholder="https://...">
+
+          <button type="button" class="mini-btn" style="width:100%;margin-top:8px" onclick="addGalleryPhoto()">
+            ➕ የተመረጡትን ፎቶዎች ወደ ጋለሪ ጨምር
+          </button>
+
+          <div id="adm-gallery-list" style="margin-top:8px"></div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-head">
+            <span>🔑 የአድሚን ID እና የይለፍ ቃል ቀይር</span>
+            <button type="button" class="mini-btn" onclick="toggleCurrentCredsHint()">👁️ የአሁኑን አሳይ</button>
+          </div>
+          <div id="current-creds-hint" class="hidden" style="font-size:0.78rem;color:var(--gold-bright);margin-bottom:8px;padding:8px;border-radius:10px;background:var(--card-bg);border:1px solid var(--gold-dim)"></div>
+          <label for="old-adm-id" class="field-label">የድሮ ID</label>
+          <input id="old-adm-id" class="card-input" type="text" placeholder="የድሮ ID">
+          <label for="old-adm-pw" class="field-label" style="margin-top:6px">የድሮ የይለፍ ቃል</label>
+          <input id="old-adm-pw" class="card-input" type="password" placeholder="የድሮ የይለፍ ቃል">
+          <label for="new-adm-id" class="field-label" style="margin-top:6px">አዲስ ID</label>
+          <input id="new-adm-id" class="card-input" type="text" placeholder="አዲስ ID">
+          <label for="new-adm-pw" class="field-label" style="margin-top:6px">አዲስ የይለፍ ቃል</label>
+          <input id="new-adm-pw" class="card-input" type="password" placeholder="አዲስ የይለፍ ቃል">
+          <button type="button" class="primary-btn" onclick="updateAdminIdAndPw()">🔄 ID እና የይለፍ ቃል ቀይር</button>
+        </div>
+
+        <div class="section-box">
+          <div class="section-head">➕ የተጋባዥ ስም ጨምር</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input id="new-guest-name" class="card-input" style="flex:1;min-width:150px" type="text" placeholder="የእንግዳ ስም">
+            <button type="button" class="chip-btn gold-fill" style="border-radius:12px;padding:10px 16px" onclick="addGuestToDb()">ጨምር</button>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-head">
+            <span>📊 የተላኩ ምኞቶች እና RSVP (<span id="adm-rsvp-count">0</span>)</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" class="mini-btn" onclick="loadAdminRsvps()">🔄 አድስ</button>
+              <button type="button" class="mini-btn" onclick="lockAdmin()">🔒 ቆልፍ</button>
+            </div>
+          </div>
+          <div id="adm-rsvp-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-el" class="toast-bar"></div>
+
+  <script>
+    const SUPABASE_URL = "https://vyrspbrdgkesjljrpudd.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_3jD6BBpvKT545P5JiJYY_w_bPFGqya5";
+    const EVENT_TIME = new Date("2026-12-30T13:00:00+03:00").getTime();
+    const SESSION_MS = 5 * 60 * 1000;
+
+    const kGuest = "semakiya_card_guest_v25";
+    const kExp = "semakiya_card_exp_v25";
+    const kSettings = "semakiya_card_settings_v25";
+    const kRsvpCache = "semakiya_card_rsvp_v25";
+    const kPrivCache = "semakiya_card_priv_v25";
+    const kCreds = "semakiya_card_creds_v25";
+    const kInvitedLocal = "semakiya_card_invited_v25";
+    const kMinRequests = "semakiya_card_min_req_v25";
+
+    const themes = ["", "theme-royal-blue", "theme-emerald", "theme-ivory-gold"];
+    const fonts = ["", "font-lg", "font-xl"];
+
+    let themeIdx = 0;
+    let fontIdx = 0;
+    let adminUnlocked = false;
+    let curAdminId = "";
+    let curAdminPw = "";
+    let activeGuest = "";
+    let countdownInterval = null;
+    let adminRsvpData = [];
+    let guestDirectMinAdds = 0;
+    let activeGalleryIdx = 0;
+    let pendingGalleryItems = [];
+    let photoClearedExplicitly = false;
+
+    let cardSettings = {
+      program_title: "ክርስትና",
+      announcement: "",
+      photo_url: "",
+      gallery: []
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function purgeStalePhotoStorage() {
+      const prefixes = ["semakiya_card_settings_", "semakiya_card_guest_", "semakiya_card_exp_"];
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const key = localStorage.key(i);
+        if (!key) continue;
+        if (key === kSettings || key === kGuest || key === kExp) continue;
+        if (prefixes.some((p) => key.startsWith(p))) {
+          localStorage.removeItem(key);
+        }
+      }
+    }
+
+    function setRsvpStatus(msg, err) {
+      const b = $("rsvp-status");
+      if (!b) return;
+      if (!msg) { b.classList.add("hidden"); return; }
+      b.textContent = msg;
+      b.style.color = err ? "#fda4af" : "#86efac";
+      b.classList.remove("hidden");
+    }
+
+    function selectAttendanceChoice(btn) {
+      document.querySelectorAll("[data-att]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      if ($("rsvp-att")) $("rsvp-att").value = btn.getAttribute("data-att") || "🎉 በደስታ እገኛለሁ";
+    }
+
+    function selectGuestCountChoice(btn) {
+      document.querySelectorAll("[data-count]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      if ($("rsvp-guests-count")) $("rsvp-guests-count").value = btn.getAttribute("data-count") || "ብቻዬን";
+    }
+
+    function esc(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = $("toast-el");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function cycleTheme() {
+      themeIdx = (themeIdx + 1) % themes.length;
+      document.body.classList.remove(...themes.filter(Boolean));
+      if (themes[themeIdx]) document.body.classList.add(themes[themeIdx]);
+      showToast("የቀለም ገጽታ ተቀይሯል");
+    }
+
+    function cycleFont() {
+      fontIdx = (fontIdx + 1) % fonts.length;
+      document.body.classList.remove(...fonts.filter(Boolean));
+      if (fonts[fontIdx]) document.body.classList.add(fonts[fontIdx]);
+      showToast("የፊደል መጠን ተቀይሯል");
+    }
+
+    function shiftGalleryPhoto(delta) {
+      const list = Array.isArray(cardSettings.gallery) ? cardSettings.gallery : [];
+      if (!list.length) return;
+      activeGalleryIdx = ((activeGalleryIdx + delta) % list.length + list.length) % list.length;
+      renderGalleryStage();
+    }
+
+    function goToGalleryPhoto(idx) {
+      const list = Array.isArray(cardSettings.gallery) ? cardSettings.gallery : [];
+      if (!list.length) return;
+      activeGalleryIdx = Math.min(list.length - 1, Math.max(0, idx));
+      renderGalleryStage();
+    }
+
+    function renderGalleryStage() {
+      const list = Array.isArray(cardSettings.gallery) ? cardSettings.gallery : [];
+      const emptyEl = $("gallery-empty-state");
+      const activeView = $("gallery-active-view");
+      const controlsRow = $("gallery-controls-row");
+      const badge = $("gallery-counter-badge");
+
+      if (!list.length) {
+        emptyEl?.classList.remove("hidden");
+        activeView?.classList.add("hidden");
+        controlsRow?.classList.add("hidden");
+        if (badge) badge.textContent = "0 / 0";
+        return;
+      }
+
+      activeGalleryIdx = Math.min(list.length - 1, Math.max(0, activeGalleryIdx));
+      const cur = list[activeGalleryIdx];
+      emptyEl?.classList.add("hidden");
+      activeView?.classList.remove("hidden");
+      controlsRow?.classList.remove("hidden");
+
+      if ($("gallery-active-img")) {
+        $("gallery-active-img").src = cur.src;
+        $("gallery-active-img").alt = cur.caption || `ፎቶ ${activeGalleryIdx + 1}`;
+      }
+      if ($("gallery-active-caption")) {
+        $("gallery-active-caption").textContent = cur.caption || `ፎቶ ${activeGalleryIdx + 1}`;
+      }
+      if (badge) {
+        badge.textContent = `${activeGalleryIdx + 1} / ${list.length}`;
+      }
+      if ($("gallery-dots")) {
+        $("gallery-dots").innerHTML = list.map((_, i) => `
+          <button type="button" class="gallery-dot ${i === activeGalleryIdx ? "active" : ""}" aria-label="ፎቶ ${i + 1}" onclick="goToGalleryPhoto(${i})"></button>
+        `).join("");
+      }
+    }
+
+    function setupGallerySwipe() {
+      const stage = $("gallery-swipe-stage");
+      if (!stage) return;
+      let startX = 0;
+      let startY = 0;
+
+      stage.addEventListener("touchstart", (e) => {
+        const t = e.touches?.[0];
+        if (!t) return;
+        startX = t.clientX;
+        startY = t.clientY;
+      }, { passive: true });
+
+      stage.addEventListener("touchend", (e) => {
+        const t = e.changedTouches?.[0];
+        if (!t) return;
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          if (dx < 0) shiftGalleryPhoto(1);
+          else shiftGalleryPhoto(-1);
+        }
+      }, { passive: true });
+    }
+
+    async function rpc(fn, body) {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY,
+          "Authorization": `Bearer ${SUPABASE_KEY}`
+        },
+        body: JSON.stringify(body || {})
+      });
+      const t = await r.text();
+      let j = null;
+      try { j = t ? JSON.parse(t) : null; } catch (_) { j = t; }
+      if (!r.ok) throw new Error(j?.message || `HTTP ${r.status}`);
+      return j;
+    }
+
+    async function selectRows(tbl, q) {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/${tbl}?${q}`, {
+        headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
+      });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j?.message || `HTTP ${r.status}`);
+      return j;
+    }
+
+    async function insertRow(tbl, row) {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/${tbl}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY,
+          "Authorization": `Bearer ${SUPABASE_KEY}`,
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify(row)
+      });
+      if (!r.ok) {
+        const t = await r.text();
+        throw new Error(t || `HTTP ${r.status}`);
+      }
+    }
+
+    async function patchRows(tbl, filterQuery, patchBody) {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/${tbl}?${filterQuery}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY,
+          "Authorization": `Bearer ${SUPABASE_KEY}`,
+          "Prefer": "return=representation"
+        },
+        body: JSON.stringify(patchBody)
+      });
+      const t = await r.text();
+      let j = null;
+      try { j = t ? JSON.parse(t) : null; } catch (_) { j = t; }
+      if (!r.ok) throw new Error(j?.message || `HTTP ${r.status}`);
+      return j;
+    }
+
+    async function upsertRow(tbl, row, col = "id") {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/${tbl}?on_conflict=${col}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY,
+          "Authorization": `Bearer ${SUPABASE_KEY}`,
+          "Prefer": "resolution=merge-duplicates,return=minimal"
+        },
+        body: JSON.stringify(row)
+      });
+      if (!r.ok) {
+        const t = await r.text();
+        throw new Error(t || `HTTP ${r.status}`);
+      }
+    }
+
+    function shrinkImage(file, maxW = 700, q = 0.72) {
+      return new Promise((resolve) => {
+        const rd = new FileReader();
+        rd.onload = () => {
+          const im = new Image();
+          im.onload = () => {
+            let w = im.width, h = im.height;
+            if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
+            const c = document.createElement("canvas");
+            c.width = w; c.height = h;
+            c.getContext("2d").drawImage(im, 0, 0, w, h);
+            resolve(c.toDataURL("image/jpeg", q));
+          };
+          im.src = rd.result;
+        };
+        rd.readAsDataURL(file);
+      });
+    }
+
+    async function onAdminMainPhotoFile(e) {
+      if (!adminUnlocked) return;
+      const f = e.target.files?.[0];
+      if (!f) return;
+
+      photoClearedExplicitly = false;
+      const freshPhoto = await shrinkImage(f, 700, 0.72);
+
+      cardSettings = {
+        id: "main",
+        program_title: ($("adm-title")?.value || cardSettings.program_title || "ክርስትና").trim() || "ክርስትና",
+        announcement: ($("adm-announcement")?.value ?? cardSettings.announcement ?? "").trim(),
+        photo_url: freshPhoto,
+        gallery: Array.isArray(cardSettings.gallery) ? cardSettings.gallery : [],
+        updated_at: new Date().toISOString()
+      };
+
+      if ($("adm-photo-url")) $("adm-photo-url").value = "";
+      localStorage.setItem(kSettings, JSON.stringify(cardSettings));
+      renderCardVisuals();
+
+      try {
+        await upsertRow("event_settings", cardSettings, "id");
+        showToast("ፎቶው ተቀምጧል — ሪፍሬሽ ቢደረግም አይጠፋም!");
+      } catch (_) {
+        showToast("ፎቶው በመሳሪያዎ ተቀምጧል!");
+      }
+    }
+
+    async function clearMainPhoto() {
+      if (!adminUnlocked) return;
+      photoClearedExplicitly = true;
+      cardSettings = { ...cardSettings, photo_url: "" };
+      if ($("adm-photo-file")) $("adm-photo-file").value = "";
+      if ($("adm-photo-url")) $("adm-photo-url").value = "";
+      purgeStalePhotoStorage();
+      localStorage.setItem(kSettings, JSON.stringify(cardSettings));
+      renderCardVisuals();
+      try {
+        await upsertRow("event_settings", { id: "main", ...cardSettings, photo_url: "", updated_at: new Date().toISOString() }, "id");
+      } catch (_) {}
+      showToast("ፎቶው በሙሉ ጸድቷል፤ አሁን አዲስ ፎቶ መምረጥ ይችላሉ");
+    }
+
+    async function onAdminGalleryPhotoFile(e) {
+      if (!adminUnlocked) return;
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const baseCaption = ($("adm-gallery-caption")?.value || "").trim();
+      pendingGalleryItems = [];
+      for (let i = 0; i < files.length; i++) {
+        const src = await shrinkImage(files[i], 680, 0.72);
+        const cap = baseCaption
+          ? (files.length > 1 ? `${baseCaption} (${i + 1})` : baseCaption)
+          : files[i].name.replace(/\.[^.]+$/, "");
+        pendingGalleryItems.push({ src, caption: cap });
+      }
+      if ($("adm-gallery-url")) $("adm-gallery-url").value = "";
+      showToast(`${pendingGalleryItems.length} የጋለሪ ፎቶዎች ተዘጋጅተዋል — "ወደ ጋለሪ ጨምር" ይጫኑ`);
+    }
+
+    async function addGalleryPhoto() {
+      if (!adminUnlocked) return;
+      const typedUrl = ($("adm-gallery-url")?.value || "").trim();
+      const customCap = ($("adm-gallery-caption")?.value || "").trim();
+      const toAdd = [];
+
+      if (typedUrl) {
+        toAdd.push({ src: typedUrl, caption: customCap || "የክርስትና ትውስታ" });
+      }
+      if (pendingGalleryItems.length) {
+        toAdd.push(...pendingGalleryItems);
+      }
+
+      if (!toAdd.length) {
+        showToast("እባክዎ አንድ ወይም ብዙ የጋለሪ ፎቶዎች ይምረጡ ወይም ሊንክ ያስገቡ");
+        return;
+      }
+
+      cardSettings.gallery = Array.isArray(cardSettings.gallery) ? cardSettings.gallery : [];
+      cardSettings.gallery.push(...toAdd);
+      activeGalleryIdx = cardSettings.gallery.length - toAdd.length;
+      pendingGalleryItems = [];
+
+      if ($("adm-gallery-file")) $("adm-gallery-file").value = "";
+      if ($("adm-gallery-url")) $("adm-gallery-url").value = "";
+      if ($("adm-gallery-caption")) $("adm-gallery-caption").value = "";
+
+      localStorage.setItem(kSettings, JSON.stringify(cardSettings));
+      renderAdminGalleryList();
+      renderCardVisuals();
+      try {
+        await upsertRow("event_settings", { id: "main", ...cardSettings, updated_at: new Date().toISOString() }, "id");
+      } catch (_) {}
+      showToast(`${toAdd.length} ፎቶ ወደ ጋለሪ ተጨምሯል`);
+    }
+
+    async function removeGalleryPhoto(idx) {
+      if (!adminUnlocked) return;
+      if (!Array.isArray(cardSettings.gallery)) return;
+      cardSettings.gallery.splice(idx, 1);
+      localStorage.setItem(kSettings, JSON.stringify(cardSettings));
+      renderAdminGalleryList();
+      renderCardVisuals();
+      try {
+        await upsertRow("event_settings", { id: "main", ...cardSettings, updated_at: new Date().toISOString() }, "id");
+      } catch (_) {}
+      showToast("የጋለሪ ፎቶ ተሰርዟል");
+    }
+
+    function renderAdminGalleryList() {
+      const box = $("adm-gallery-list");
+      if (!box) return;
+      const list = Array.isArray(cardSettings.gallery) ? cardSettings.gallery : [];
+      box.innerHTML = list.length
+        ? list.map((g, i) => `
+            <div class="wish-card">
+              <div class="wish-top">
+                <span>${i + 1}. ${esc(g.caption || "ፎቶ")}</span>
+                <button type="button" class="mini-btn" onclick="removeGalleryPhoto(${i})">🗑️ ሰርዝ</button>
+              </div>
+            </div>
+          `).join("")
+        : `<p style="font-size:0.78rem;color:var(--text-soft)">የጋለሪ ፎቶ የለም።</p>`;
+    }
+
+    function renderCardVisuals() {
+      const title = (cardSettings.program_title || "ክርስትና").trim() || "ክርስትና";
+      document.title = `${title} — ሰማኪያ ጥላሁን`;
+      if ($("top-title")) $("top-title").textContent = `✦ ${title} | የሰማኪያ ጥላሁን`;
+      if ($("gate-title")) $("gate-title").textContent = title;
+      if ($("inside-program-heading")) $("inside-program-heading").textContent = `የ${title} ፕሮግራም`;
+      if ($("adm-title")) $("adm-title").value = title;
+
+      const ann = (cardSettings.announcement || "").trim();
+      if ($("adm-announcement")) $("adm-announcement").value = ann;
+      if ($("live-announcement-banner")) {
+        if (ann) {
+          $("live-announcement-banner").textContent = `📢 ${ann}`;
+          $("live-announcement-banner").classList.remove("hidden");
+        } else {
+          $("live-announcement-banner").classList.add("hidden");
+        }
+      }
+
+      const sharedImg = cardSettings.photo_url || "";
+      ["gate", "inside"].forEach((prefix) => {
+        const frame = $(`${prefix}-photo-frame`);
+        const img = $(`${prefix}-shared-photo`);
+        if (!frame || !img) return;
+        if (sharedImg) {
+          img.src = sharedImg;
+          frame.classList.add("has-photo");
+        } else {
+          img.removeAttribute("src");
+          frame.classList.remove("has-photo");
+        }
+      });
+
+      renderGalleryStage();
+    }
+
+    async function loadSettingsFromCloud() {
+      photoClearedExplicitly = false;
+      const localS = localStorage.getItem(kSettings);
+      if (localS) {
+        try {
+          const p = JSON.parse(localS);
+          cardSettings = {
+            ...cardSettings,
+            ...p,
+            photo_url: p.photo_url || "",
+            gallery: Array.isArray(p.gallery) ? p.gallery : []
+          };
+        } catch (_) {}
+      }
+      renderCardVisuals();
+
+      try {
+        const rows = await selectRows("event_settings", "id=eq.main&select=*");
+        if (Array.isArray(rows) && rows[0]) {
+          const r = rows[0];
+          const mergedPhoto = r.photo_url || cardSettings.photo_url || "";
+          cardSettings = {
+            ...cardSettings,
+            program_title: r.program_title || cardSettings.program_title,
+            announcement: r.announcement ?? cardSettings.announcement,
+            photo_url: mergedPhoto,
+            gallery: Array.isArray(r.gallery) && r.gallery.length ? r.gallery : cardSettings.gallery
+          };
+          localStorage.setItem(kSettings, JSON.stringify(cardSettings));
+          renderCardVisuals();
+        }
+      } catch (_) {}
+    }
+
+    async function saveAdminCardContent() {
+      if (!adminUnlocked) return;
+      const typedPhotoUrl = ($("adm-photo-url")?.value || "").trim();
+      const finalPhotoUrl = typedPhotoUrl || (photoClearedExplicitly ? "" : (cardSettings.photo_url || ""));
+      photoClearedExplicitly = false;
+
+      const payload = {
+        id: "main",
+        program_title: ($("adm-title")?.value || "ክርስትና").trim() || "ክርስትና",
+        announcement: ($("adm-announcement")?.value || "").trim(),
+        photo_url: finalPhotoUrl,
+        gallery: Array.isArray(cardSettings.gallery) ? cardSettings.gallery : [],
+        updated_at: new Date().toISOString()
+      };
+
+      cardSettings = payload;
+      if ($("adm-photo-file")) $("adm-photo-file").value = "";
+      if ($("adm-photo-url")) $("adm-photo-url").value = "";
+      localStorage.setItem(kSettings, JSON.stringify(payload));
+      renderCardVisuals();
+
+      try {
+        await upsertRow("event_settings", payload, "id");
+        showToast("ለሁሉም ተቀምጧል!");
+      } catch (_) {
+        showToast("በስርዓቱ ተቀምጧል!");
+      }
+    }
+
+    function setGateStatus(msg, err) {
+      const b = $("gate-status");
+      if (!b) return;
+      if (!msg) { b.classList.add("hidden"); return; }
+      b.textContent = msg;
+      b.style.color = err ? "#fda4af" : "#86efac";
+      b.classList.remove("hidden");
+    }
+
+    function setMinuteReqStatus(msg, err) {
+      const b = $("minute-request-status");
+      if (!b) return;
+      if (!msg) { b.classList.add("hidden"); return; }
+      b.textContent = msg;
+      b.style.color = err ? "#fda4af" : "#86efac";
+      b.classList.remove("hidden");
+    }
+
+    function addOneMinuteNow() {
+      const curExp = Math.max(Number(localStorage.getItem(kExp) || Date.now()), Date.now());
+      localStorage.setItem(kExp, String(curExp + 60 * 1000));
+      tickTimer();
+      showToast("1 ደቂቃ ተጨምሯል");
+    }
+
+    function getMinuteRequests() {
+      try {
+        const list = JSON.parse(localStorage.getItem(kMinRequests) || "[]");
+        return Array.isArray(list) ? list : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveMinuteRequests(list) {
+      localStorage.setItem(kMinRequests, JSON.stringify(list));
+      renderAdminMinuteRequests();
+    }
+
+    function requestAddOneMinute() {
+      if (!activeGuest) return;
+      if (guestDirectMinAdds < 2) {
+        guestDirectMinAdds += 1;
+        addOneMinuteNow();
+        setMinuteReqStatus(`1 ደቂቃ ተጨምሯል (${guestDirectMinAdds}/2 ቀጥተኛ ጭማሪ)።`, false);
+        return;
+      }
+      const reqs = getMinuteRequests();
+      const exists = reqs.some((r) => r.guest_name === activeGuest && r.status === "pending");
+      if (!exists) {
+        reqs.unshift({
+          id: String(Date.now()),
+          guest_name: activeGuest,
+          status: "pending",
+          created_at: new Date().toISOString()
+        });
+        saveMinuteRequests(reqs);
+      }
+      setMinuteReqStatus("ለ3ኛ ጊዜ ስለጠየቁ የ+1 ደቂቃ ጥያቄ ለአድሚኑ ተልኳል። አድሚኑ ሲፈቅድ ይጨምራል።", true);
+      showToast("የ+1 ደቂቃ ፈቃድ ጥያቄ ለአድሚኑ ተልኳል");
+    }
+
+    function renderAdminMinuteRequests() {
+      const reqs = getMinuteRequests();
+      const pending = reqs.filter((r) => r.status === "pending");
+      if ($("adm-min-req-count")) $("adm-min-req-count").textContent = String(pending.length);
+      const box = $("adm-min-req-list");
+      if (!box) return;
+      box.innerHTML = pending.length
+        ? pending.map((r) => `
+            <div class="wish-card">
+              <div class="wish-top">
+                <span>${esc(r.guest_name)} — +1 ደቂቃ ይጠይቃል</span>
+                <button type="button" class="chip-btn gold-fill" onclick="approveMinuteRequest('${esc(r.id)}')">✅ ፍቀድ (+1 ደቂቃ)</button>
+              </div>
+            </div>
+          `).join("")
+        : `<p style="font-size:0.8rem;color:var(--text-soft)">የጠበቀ የደቂቃ ጥያቄ የለም።</p>`;
+    }
+
+    function approveMinuteRequest(reqId) {
+      if (!adminUnlocked) return;
+      const reqs = getMinuteRequests().map((r) => r.id === reqId ? { ...r, status: "approved" } : r);
+      saveMinuteRequests(reqs);
+      addOneMinuteNow();
+      setMinuteReqStatus("አድሚኑ +1 ደቂቃ ፈቅደዋል! ተጨምሯል።", false);
+      showToast("አድሚኑ +1 ደቂቃ ፈቅደዋል");
+    }
+
+    function clearMinuteRequests() {
+      if (!adminUnlocked) return;
+      saveMinuteRequests([]);
+      showToast("የደቂቃ ጥያቄዎች ተጸድተዋል");
+    }
+
+    function startTimerForGuest(name) {
+      activeGuest = name;
+      guestDirectMinAdds = 0;
+      setMinuteReqStatus("", false);
+      const exp = Date.now() + SESSION_MS;
+      localStorage.setItem(kGuest, name);
+      localStorage.setItem(kExp, String(exp));
+      if ($("guest-welcome-tag")) $("guest-welcome-tag").textContent = `ክቡር ${name}`;
+      if ($("rsvp-name")) $("rsvp-name").value = name;
+      tickTimer();
+      clearInterval(countdownInterval);
+      countdownInterval = setInterval(tickTimer, 1000);
+    }
+
+    function tickTimer() {
+      if (!activeGuest) return;
+      const rem = Number(localStorage.getItem(kExp) || 0) - Date.now();
+      if (rem <= 0) {
+        logoutGuest("ጊዜው ስለተጠናቀቀ ሎጋውት ወጥቷል።");
+        return;
+      }
+      const sec = Math.ceil(rem / 1000);
+      if ($("timer-readout")) {
+        $("timer-readout").textContent = `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+      }
+    }
+
+    function logoutGuest(msg) {
+      clearInterval(countdownInterval);
+      activeGuest = "";
+      guestDirectMinAdds = 0;
+      localStorage.removeItem(kGuest);
+      localStorage.removeItem(kExp);
+      $("inside-card-screen")?.classList.add("hidden");
+      $("gate-screen")?.classList.remove("hidden");
+      if (msg) { setGateStatus(msg, true); showToast(msg); }
+    }
+
+    function getLocalInvitedGuests() {
+      try {
+        const list = JSON.parse(localStorage.getItem(kInvitedLocal) || "[]");
+        return Array.isArray(list) ? list : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    async function checkGuestName(raw) {
+      const clean = raw.trim().replace(/\s+/g, " ");
+      const localHit = getLocalInvitedGuests().find((n) => String(n).trim().toLowerCase() === clean.toLowerCase());
+      if (localHit) return { ok: true, name: localHit };
+      try {
+        const res = await rpc("verify_guest_name", { guest_name: clean });
+        if (res && typeof res === "object") {
+          return res.allowed ? { ok: true, name: res.name || clean } : { ok: false, msg: res.message || "ስምዎ አልተገኘም።" };
+        }
+      } catch (_) {}
+      try {
+        const rows = await selectRows("invited_guests", "select=full_name");
+        const hit = (rows || []).find((r) => String(r.full_name || "").trim().toLowerCase() === clean.toLowerCase());
+        if (hit) return { ok: true, name: hit.full_name };
+      } catch (_) {}
+      return { ok: false, msg: "ይህ ስም በተጋባዦች ዝርዝር ውስጥ አልተገኘም።" };
+    }
+
+    async function verifyAndOpenCard() {
+      const raw = ($("gate-guest-input")?.value || "").trim();
+      if (!raw) { setGateStatus("እባክዎ ስምዎን ያስገቡ።", true); return; }
+      const btn = $("gate-open-btn");
+      btn.disabled = true;
+      btn.textContent = "በማረጋገጥ ላይ...";
+      setGateStatus("", false);
+      try {
+        const chk = await checkGuestName(raw);
+        if (!chk.ok) { setGateStatus(chk.msg, true); return; }
+        $("gate-screen")?.classList.add("hidden");
+        $("inside-card-screen")?.classList.remove("hidden");
+        await loadSettingsFromCloud();
+        startTimerForGuest(chk.name);
+        showToast(`እንኳን ደህና መጡ ${chk.name}`);
+      } catch (e) {
+        setGateStatus("ማረጋገጥ አልተቻለም፦ " + e.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💌 መጥሪያ ካርዱን ክፈት";
+      }
+    }
+
+    function updateCountdown() {
+      const rawDiff = EVENT_TIME - Date.now();
+      const diff = Math.max(0, rawDiff);
+      if ($("d-days")) $("d-days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      if ($("d-hours")) $("d-hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      if ($("d-mins")) $("d-mins").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      if ($("d-secs")) $("d-secs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+      if ($("event-status-badge")) $("event-status-badge").textContent = rawDiff > 0 ? "በመጠባበቅ ላይ" : "የበዓል ቀን ደርሷል";
+    }
+
+    function copyVenue() {
+      const a = $("venue-addr")?.textContent || "ያሬድ ሞል 100 ሜትር ገባ፣ ቦሌ";
+      navigator.clipboard?.writeText(a).then(() => showToast("አድራሻ ተቀድቷል")).catch(() => showToast(a));
+    }
+
+    $("card-rsvp-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const guest_name = ($("rsvp-name")?.value || "").trim();
+      const attendance = $("rsvp-att")?.value || "🎉 በደስታ እገኛለሁ";
+      const countLabel = $("rsvp-guests-count")?.value || "ብቻዬን";
+      const rawMsg = ($("rsvp-msg")?.value || "").trim();
+      const message = `${rawMsg} (${countLabel})`;
+      const priv = ($("rsvp-private")?.value || "").trim();
+      if (!guest_name || !rawMsg) return;
+
+      const btn = $("rsvp-submit-btn");
+      btn.disabled = true;
+      btn.textContent = "በመላክ ላይ...";
+      try {
+        await insertRow("rsvp_entries", { guest_name, attendance, message });
+        const cache = JSON.parse(localStorage.getItem(kRsvpCache) || "[]");
+        cache.unshift({ guest_name, attendance, message, created_at: new Date().toISOString() });
+        localStorage.setItem(kRsvpCache, JSON.stringify(cache.slice(0, 100)));
+        if (priv) {
+          const pCache = JSON.parse(localStorage.getItem(kPrivCache) || "[]");
+          pCache.unshift({ guest_name, attendance, private_note: priv, created_at: new Date().toISOString() });
+          localStorage.setItem(kPrivCache, JSON.stringify(pCache.slice(0, 100)));
+        }
+        $("rsvp-msg").value = "";
+        if ($("rsvp-private")) $("rsvp-private").value = "";
+        setRsvpStatus("ምላሽዎና ምኞትዎ ለአዘጋጁ በስኬት ተልኳል! እናመሰግናለን።", false);
+        showToast("ምላሽዎ ለአዘጋጁ ተልኳል");
+        if (adminUnlocked) await loadAdminRsvps();
+      } catch (err) {
+        setRsvpStatus("መላክ አልተቻለም፦ " + err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💌 መልዕክቱን ላክ";
+      }
+    });
+
+    function syncAdminUi() {
+      $("admin-auth-box")?.classList.toggle("hidden", adminUnlocked);
+      $("admin-panel-box")?.classList.toggle("hidden", !adminUnlocked);
+    }
+
+    function toggleCurrentCredsHint() {
+      const el = $("current-creds-hint");
+      if (!el) return;
+      el.classList.toggle("hidden");
+      if (!el.classList.contains("hidden")) {
+        el.textContent = `የአሁኑ ID፦ ${curAdminId || "—"} | የአሁኑ የይለፍ ቃል፦ ${curAdminPw || "—"}`;
+      }
+    }
+
+    function openAdminModal() {
+      syncAdminUi();
+      if (adminUnlocked) {
+        renderCardVisuals();
+        renderAdminGalleryList();
+        renderAdminMinuteRequests();
+        loadAdminRsvps();
+      }
+      $("admin-modal")?.classList.add("open");
+    }
+
+    function closeAdminModal() { $("admin-modal")?.classList.remove("open"); }
+
+    function lockAdmin() {
+      adminUnlocked = false;
+      curAdminId = "";
+      curAdminPw = "";
+      if ($("current-creds-hint")) $("current-creds-hint").classList.add("hidden");
+      syncAdminUi();
+      showToast("የአዘጋጁ ቦታ ተቆልፏል");
+    }
+
+    function matchesStoredCreds(id, pw) {
+      const cleanId = String(id || "").trim();
+      const cleanPw = String(pw || "").trim();
+      if (!cleanId || !cleanPw) return false;
+      if (curAdminId && curAdminId.toLowerCase() === cleanId.toLowerCase() && curAdminPw === cleanPw) {
+        return true;
+      }
+      for (const key of [kCreds, "semakiya_card_creds_v24", "semakiya_card_creds_v23", "semakiya_card_creds_v22", "semakiya_card_creds_v21"]) {
+        try {
+          const saved = JSON.parse(localStorage.getItem(key) || "null");
+          if (saved && String(saved.code || "").trim().toLowerCase() === cleanId.toLowerCase() && String(saved.password || "").trim() === cleanPw) {
+            return true;
+          }
+        } catch (_) {}
+      }
+      return false;
+    }
+
+    function saveAllCredsVersions(code, password) {
+      const payload = JSON.stringify({ code, password });
+      for (const key of [kCreds, "semakiya_card_creds_v24", "semakiya_card_creds_v23", "semakiya_card_creds_v22"]) {
+        localStorage.setItem(key, payload);
+      }
+    }
+
+    async function verifyAdminCreds(id, pw) {
+      const cleanId = String(id || "").trim();
+      const cleanPw = String(pw || "").trim();
+      if (!cleanId || !cleanPw) return false;
+      if (matchesStoredCreds(cleanId, cleanPw)) return true;
+
+      for (const payload of [
+        { p_code: cleanId, p_password: pw },
+        { p_code: cleanId.toUpperCase(), p_password: pw },
+        { code: cleanId, password: pw }
+      ]) {
+        try {
+          const r = await rpc("verify_admin_login", payload);
+          if (r === true || r?.ok === true || r?.allowed === true || r?.valid === true) return true;
+        } catch (_) {}
+      }
+
+      try {
+        const rows = await selectRows(
+          "admin_users",
+          `code=ilike.${encodeURIComponent(cleanId)}&password=eq.${encodeURIComponent(cleanPw)}&select=*`
+        );
+        if (Array.isArray(rows) && rows.length > 0) return true;
+      } catch (_) {}
+
+      return false;
+    }
+
+    async function handleAdminLogin(id, pw) {
+      const ok = await verifyAdminCreds(id, pw);
+      if (!ok) {
+        adminUnlocked = false;
+        syncAdminUi();
+        showToast("የአዘጋጅ ID ወይም የይለፍ ቃል የተሳሳተ ነው።");
+        return;
+      }
+      adminUnlocked = true;
+      curAdminId = String(id).trim();
+      curAdminPw = String(pw).trim();
+      saveAllCredsVersions(curAdminId, curAdminPw);
+      $("admin-modal")?.classList.add("open");
+      syncAdminUi();
+      renderCardVisuals();
+      renderAdminGalleryList();
+      renderAdminMinuteRequests();
+      showToast("ወደ አዘጋጁ ገብተዋል");
+      await loadAdminRsvps();
+    }
+
+    $("modal-admin-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await handleAdminLogin($("modal-admin-code")?.value, $("modal-admin-pass")?.value);
+      $("modal-admin-form").reset();
+    });
+
+    async function updateAdminIdAndPw() {
+      if (!adminUnlocked) return;
+      const oldC = ($("old-adm-id")?.value || "").trim();
+      const oldP = ($("old-adm-pw")?.value || "").trim();
+      const newC = ($("new-adm-id")?.value || "").trim();
+      const newP = ($("new-adm-pw")?.value || "").trim();
+
+      if (!oldC || !oldP || !newC || !newP) {
+        showToast("ሁሉንም የ ID እና የይለፍ ቃል ሳጥኖች ይሙሉ።");
+        return;
+      }
+
+      const validSessionMatch =
+        curAdminId &&
+        curAdminId.toLowerCase() === oldC.toLowerCase() &&
+        curAdminPw === oldP;
+
+      const validOld = validSessionMatch || matchesStoredCreds(oldC, oldP) || (await verifyAdminCreds(oldC, oldP));
+      if (!validOld) {
+        showToast("የድሮው ID ወይም የይለፍ ቃል ትክክል አይደለም።");
+        return;
+      }
+
+      let dbUpdated = false;
+      try {
+        const res = await rpc("update_admin_credentials", {
+          p_old_code: oldC,
+          p_old_password: oldP,
+          p_new_code: newC,
+          p_new_password: newP
+        });
+        if (res && res.ok === false) dbUpdated = false;
+        else dbUpdated = true;
+      } catch (_) {}
+
+      if (!dbUpdated) {
+        try {
+          const patched = await patchRows(
+            "admin_users",
+            `code=ilike.${encodeURIComponent(oldC)}`,
+            { code: newC, password: newP }
+          );
+          if (Array.isArray(patched) && patched.length > 0) dbUpdated = true;
+        } catch (_) {}
+      }
+
+      saveAllCredsVersions(newC, newP);
+      curAdminId = newC;
+      curAdminPw = newP;
+
+      if ($("current-creds-hint") && !$("current-creds-hint").classList.contains("hidden")) {
+        $("current-creds-hint").textContent = `የአሁኑ ID፦ ${curAdminId} | የአሁኑ የይለፍ ቃል፦ ${curAdminPw}`;
+      }
+
+      $("old-adm-id").value = "";
+      $("old-adm-pw").value = "";
+      $("new-adm-id").value = "";
+      $("new-adm-pw").value = "";
+
+      showToast(
+        dbUpdated
+          ? "የአድሚን ID እና የይለፍ ቃል በዳታቤዝና በስርዓቱ ተቀይሯል!"
+          : "አዲስ የአድሚን ID እና የይለፍ ቃል ተቀይሯል!"
+      );
+    }
+
+    async function addGuestToDb() {
+      if (!adminUnlocked) return;
+      const n = ($("new-guest-name")?.value || "").trim();
+      if (!n) return;
+      const list = getLocalInvitedGuests();
+      if (!list.some((x) => String(x).toLowerCase() === n.toLowerCase())) {
+        list.unshift(n);
+        localStorage.setItem(kInvitedLocal, JSON.stringify(list.slice(0, 300)));
+      }
+      $("new-guest-name").value = "";
+      try {
+        await insertRow("invited_guests", { full_name: n });
+      } catch (_) {}
+      showToast(`"${n}" ተጨምሯል`);
+    }
+
+    async function loadAdminRsvps() {
+      if (!adminUnlocked) return;
+      const box = $("adm-rsvp-list");
+      try {
+        const rows = await selectRows("rsvp_entries", "select=*&order=created_at.desc");
+        adminRsvpData = Array.isArray(rows) ? rows : [];
+      } catch (_) {
+        adminRsvpData = JSON.parse(localStorage.getItem(kRsvpCache) || "[]");
+      }
+      if ($("adm-rsvp-count")) $("adm-rsvp-count").textContent = String(adminRsvpData.length);
+      if (!box) return;
+      box.innerHTML = adminRsvpData.length
+        ? adminRsvpData.map((r) => `
+            <div class="wish-card">
+              <div class="wish-top"><span>${esc(r.guest_name)}</span><span>${esc(r.attendance)}</span></div>
+              <div class="wish-msg">${esc(r.message)}</div>
+            </div>
+          `).join("")
+        : `<p style="font-size:0.82rem;color:var(--text-soft)">እስካሁን የተላኩ ምኞቶች ወይም RSVP የለም።</p>`;
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      adminUnlocked = false;
+      purgeStalePhotoStorage();
+      syncAdminUi();
+      setupGallerySwipe();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      await loadSettingsFromCloud();
+
+      const savedG = localStorage.getItem(kGuest);
+      const savedE = Number(localStorage.getItem(kExp) || 0);
+      if (savedG && savedE > Date.now()) {
+        activeGuest = savedG;
+        guestDirectMinAdds = 0;
+        if ($("guest-welcome-tag")) $("guest-welcome-tag").textContent = `ክቡር ${savedG}`;
+        if ($("rsvp-name")) $("rsvp-name").value = savedG;
+        tickTimer();
+        countdownInterval = setInterval(tickTimer, 1000);
+        $("gate-screen")?.classList.add("hidden");
+        $("inside-card-screen")?.classList.remove("hidden");
+      } else if (savedG) {
+        logoutGuest("ጊዜው ስለተጠናቀቀ ሎጋውት ወጥቷል።");
+      }
+
+      $("gate-guest-input")?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); verifyAndOpenCard(); }
+      });
+    });
+  </script>
+</body>
+</html>
