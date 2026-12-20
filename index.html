@@ -687,7 +687,7 @@
           <label for="adm-announcement" class="field-label" style="margin-top:8px">የአዘጋጅ ማስታወሻ ለእንግዶች</label>
           <input id="adm-announcement" class="card-input" type="text" placeholder="ለምሳሌ፦ እንኳን ደህና መጡ!">
 
-          <label for="adm-photo-file" class="field-label" style="margin-top:8px">አዲስ ዋና ፎቶ ከስልክ/ኮምፒውተር ምረጥ</label>
+          <label for="adm-photo-file" class="field-label" style="margin-top:8px">አዲስ ዋና ፎቶ ወደ Supabase Storage ስቀል</label>
           <input id="adm-photo-file" class="card-input" type="file" accept="image/*" onchange="onAdminMainPhotoFile(event)">
 
           <label for="adm-photo-url" class="field-label" style="margin-top:8px">ወይም አዲስ የፎቶ ሊንክ (URL)</label>
@@ -709,7 +709,7 @@
           <input id="adm-gallery-url" class="card-input" type="url" placeholder="https://...">
 
           <button type="button" class="mini-btn" style="width:100%;margin-top:8px" onclick="addGalleryPhoto()">
-            ➕ የተመረጡትን ፎቶዎች ወደ ጋለሪ ጨምር
+            ➕ የተመረጡትን ፎቶዎች ወደ Storage እና ጋለሪ ጨምር
           </button>
 
           <div id="adm-gallery-list" style="margin-top:8px"></div>
@@ -759,6 +759,7 @@
   <script>
     const SUPABASE_URL = "https://vyrspbrdgkesjljrpudd.supabase.co";
     const SUPABASE_KEY = "sb_publishable_3jD6BBpvKT545P5JiJYY_w_bPFGqya5";
+    const STORAGE_BUCKET = "event-photos";
     const EVENT_TIME = new Date("2026-12-30T13:00:00+03:00").getTime();
     const SESSION_MS = 5 * 60 * 1000;
 
@@ -784,7 +785,7 @@
     let adminRsvpData = [];
     let guestDirectMinAdds = 0;
     let activeGalleryIdx = 0;
-    let pendingGalleryItems = [];
+    let pendingGalleryFiles = [];
     let photoClearedExplicitly = false;
 
     let cardSettings = {
@@ -844,7 +845,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 3200);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 3600);
     }
 
     function cycleTheme() {
@@ -1016,18 +1017,23 @@
       }
     }
 
-    function shrinkImage(file, maxW = 700, q = 0.72) {
-      return new Promise((resolve) => {
+    function shrinkImageToBlob(file, maxW = 1080, q = 0.8) {
+      return new Promise((resolve, reject) => {
         const rd = new FileReader();
+        rd.onerror = () => reject(new Error("ፋይሉን ማንበብ አልተቻለም"));
         rd.onload = () => {
           const im = new Image();
+          im.onerror = () => reject(new Error("ምስሉን መክፈት አልተቻለም"));
           im.onload = () => {
             let w = im.width, h = im.height;
             if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
             const c = document.createElement("canvas");
             c.width = w; c.height = h;
             c.getContext("2d").drawImage(im, 0, 0, w, h);
-            resolve(c.toDataURL("image/jpeg", q));
+            c.toBlob((blob) => {
+              if (!blob) return reject(new Error("ምስሉን መጭመቅ አልተቻለም"));
+              resolve(blob);
+            }, "image/jpeg", q);
           };
           im.src = rd.result;
         };
@@ -1035,32 +1041,53 @@
       });
     }
 
+    async function uploadPhotoToStorage(file, folder = "main") {
+      const blob = await shrinkImageToBlob(file, 1080, 0.8);
+      const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+      const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${STORAGE_BUCKET}/${path}`, {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": `Bearer ${SUPABASE_KEY}`,
+          "Content-Type": "image/jpeg",
+          "x-upsert": "true"
+        },
+        body: blob
+      });
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(errText || `Storage HTTP ${res.status}`);
+      }
+      return `${SUPABASE_URL}/storage/v1/object/public/${STORAGE_BUCKET}/${path}`;
+    }
+
     async function onAdminMainPhotoFile(e) {
       if (!adminUnlocked) return;
       const f = e.target.files?.[0];
       if (!f) return;
 
-      photoClearedExplicitly = false;
-      const freshPhoto = await shrinkImage(f, 700, 0.72);
-
-      cardSettings = {
-        id: "main",
-        program_title: ($("adm-title")?.value || cardSettings.program_title || "ክርስትና").trim() || "ክርስትና",
-        announcement: ($("adm-announcement")?.value ?? cardSettings.announcement ?? "").trim(),
-        photo_url: freshPhoto,
-        gallery: Array.isArray(cardSettings.gallery) ? cardSettings.gallery : [],
-        updated_at: new Date().toISOString()
-      };
-
-      if ($("adm-photo-url")) $("adm-photo-url").value = "";
-      localStorage.setItem(kSettings, JSON.stringify(cardSettings));
-      renderCardVisuals();
-
+      showToast("ዋናው ፎቶ ወደ Supabase Storage እየተሰቀለ ነው...");
       try {
+        const publicUrl = await uploadPhotoToStorage(f, "main");
+        photoClearedExplicitly = false;
+        cardSettings = {
+          id: "main",
+          program_title: ($("adm-title")?.value || cardSettings.program_title || "ክርስትና").trim() || "ክርስትና",
+          announcement: ($("adm-announcement")?.value ?? cardSettings.announcement ?? "").trim(),
+          photo_url: publicUrl,
+          gallery: Array.isArray(cardSettings.gallery) ? cardSettings.gallery : [],
+          updated_at: new Date().toISOString()
+        };
+
+        if ($("adm-photo-url")) $("adm-photo-url").value = publicUrl;
+        localStorage.setItem(kSettings, JSON.stringify(cardSettings));
+        renderCardVisuals();
+
         await upsertRow("event_settings", cardSettings, "id");
-        showToast("ፎቶው ተቀምጧል — ሪፍሬሽ ቢደረግም አይጠፋም!");
-      } catch (_) {
-        showToast("ፎቶው በመሳሪያዎ ተቀምጧል!");
+        showToast("ዋናው ፎቶ በSupabase Storage ተቀምጧል — በሁሉም ስልክ ይታያል!");
+      } catch (err) {
+        console.error("Main photo upload failed:", err);
+        showToast("ፎቶ መስቀል አልተቻለም፦ " + err.message);
       }
     }
 
@@ -1075,25 +1102,20 @@
       renderCardVisuals();
       try {
         await upsertRow("event_settings", { id: "main", ...cardSettings, photo_url: "", updated_at: new Date().toISOString() }, "id");
-      } catch (_) {}
-      showToast("ፎቶው በሙሉ ጸድቷል፤ አሁን አዲስ ፎቶ መምረጥ ይችላሉ");
+        showToast("ፎቶው በሙሉ ጸድቷል");
+      } catch (err) {
+        console.error("Clear photo failed:", err);
+        showToast("በዳታቤዝ ማጽዳት አልተቻለም፦ " + err.message);
+      }
     }
 
     async function onAdminGalleryPhotoFile(e) {
       if (!adminUnlocked) return;
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
-      const baseCaption = ($("adm-gallery-caption")?.value || "").trim();
-      pendingGalleryItems = [];
-      for (let i = 0; i < files.length; i++) {
-        const src = await shrinkImage(files[i], 680, 0.72);
-        const cap = baseCaption
-          ? (files.length > 1 ? `${baseCaption} (${i + 1})` : baseCaption)
-          : files[i].name.replace(/\.[^.]+$/, "");
-        pendingGalleryItems.push({ src, caption: cap });
-      }
+      pendingGalleryFiles = files;
       if ($("adm-gallery-url")) $("adm-gallery-url").value = "";
-      showToast(`${pendingGalleryItems.length} የጋለሪ ፎቶዎች ተዘጋጅተዋል — "ወደ ጋለሪ ጨምር" ይጫኑ`);
+      showToast(`${files.length} የጋለሪ ፎቶዎች ተመርጠዋል — "ወደ Storage እና ጋለሪ ጨምር" ይጫኑ`);
     }
 
     async function addGalleryPhoto() {
@@ -1105,8 +1127,17 @@
       if (typedUrl) {
         toAdd.push({ src: typedUrl, caption: customCap || "የክርስትና ትውስታ" });
       }
-      if (pendingGalleryItems.length) {
-        toAdd.push(...pendingGalleryItems);
+
+      if (pendingGalleryFiles.length) {
+        showToast(`${pendingGalleryFiles.length} ፎቶዎች ወደ Storage እየተሰቀሉ ነው...`);
+        for (let i = 0; i < pendingGalleryFiles.length; i++) {
+          const file = pendingGalleryFiles[i];
+          const publicUrl = await uploadPhotoToStorage(file, "gallery");
+          const cap = customCap
+            ? (pendingGalleryFiles.length > 1 ? `${customCap} (${i + 1})` : customCap)
+            : file.name.replace(/\.[^.]+$/, "");
+          toAdd.push({ src: publicUrl, caption: cap });
+        }
       }
 
       if (!toAdd.length) {
@@ -1117,7 +1148,7 @@
       cardSettings.gallery = Array.isArray(cardSettings.gallery) ? cardSettings.gallery : [];
       cardSettings.gallery.push(...toAdd);
       activeGalleryIdx = cardSettings.gallery.length - toAdd.length;
-      pendingGalleryItems = [];
+      pendingGalleryFiles = [];
 
       if ($("adm-gallery-file")) $("adm-gallery-file").value = "";
       if ($("adm-gallery-url")) $("adm-gallery-url").value = "";
@@ -1128,8 +1159,11 @@
       renderCardVisuals();
       try {
         await upsertRow("event_settings", { id: "main", ...cardSettings, updated_at: new Date().toISOString() }, "id");
-      } catch (_) {}
-      showToast(`${toAdd.length} ፎቶ ወደ ጋለሪ ተጨምሯል`);
+        showToast(`${toAdd.length} ፎቶ በStorage እና በዳታቤዝ ተቀምጧል`);
+      } catch (err) {
+        console.error("Gallery upsert failed:", err);
+        showToast("ጋለሪ መቀመጥ አልተቻለም፦ " + err.message);
+      }
     }
 
     async function removeGalleryPhoto(idx) {
@@ -1141,8 +1175,11 @@
       renderCardVisuals();
       try {
         await upsertRow("event_settings", { id: "main", ...cardSettings, updated_at: new Date().toISOString() }, "id");
-      } catch (_) {}
-      showToast("የጋለሪ ፎቶ ተሰርዟል");
+        showToast("የጋለሪ ፎቶ ተሰርዟል");
+      } catch (err) {
+        console.error("Remove gallery photo failed:", err);
+        showToast("መሰረዝ አልተቻለም፦ " + err.message);
+      }
     }
 
     function renderAdminGalleryList() {
@@ -1217,18 +1254,19 @@
         const rows = await selectRows("event_settings", "id=eq.main&select=*");
         if (Array.isArray(rows) && rows[0]) {
           const r = rows[0];
-          const mergedPhoto = r.photo_url || cardSettings.photo_url || "";
           cardSettings = {
             ...cardSettings,
             program_title: r.program_title || cardSettings.program_title,
             announcement: r.announcement ?? cardSettings.announcement,
-            photo_url: mergedPhoto,
-            gallery: Array.isArray(r.gallery) && r.gallery.length ? r.gallery : cardSettings.gallery
+            photo_url: r.photo_url || "",
+            gallery: Array.isArray(r.gallery) ? r.gallery : []
           };
           localStorage.setItem(kSettings, JSON.stringify(cardSettings));
           renderCardVisuals();
         }
-      } catch (_) {}
+      } catch (err) {
+        console.error("Failed to load settings from cloud:", err);
+      }
     }
 
     async function saveAdminCardContent() {
@@ -1254,9 +1292,10 @@
 
       try {
         await upsertRow("event_settings", payload, "id");
-        showToast("ለሁሉም ተቀምጧል!");
-      } catch (_) {
-        showToast("በስርዓቱ ተቀምጧል!");
+        showToast("ለሁሉም በSupabase ተቀምጧል!");
+      } catch (err) {
+        console.error("Save settings failed:", err);
+        showToast("በዳታቤዝ መቀመጥ አልተቻለም፦ " + err.message);
       }
     }
 
